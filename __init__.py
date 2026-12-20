@@ -1,35 +1,58 @@
-from flask import Flask
+import os
+
+from flask import Flask, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 
-# init SQLAlchemy so we can use it later in our models
 db = SQLAlchemy()
 
+
 def create_app():
+
     app = Flask(__name__)
 
-    app.config['SECRET_KEY'] = 'secret-key-goes-here'
+    app.config['SECRET_KEY'] = os.environ['SECRET_KEY']
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db.sqlite'
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+    app.config['SESSION_COOKIE_SECURE'] = True
+    app.config['SESSION_COOKIE_HTTPONLY'] = True
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
     db.init_app(app)
 
-    prescriber_manager = LoginManager()
-    prescriber_manager.login_view = 'auth.login'
-    prescriber_manager.init_app(app)
+    login_manager = LoginManager()
+    login_manager.login_view = 'auth.login'
+    login_manager.init_app(app)
 
     from .prescriber import Prescriber
+    from .patient import Patient
 
-    @prescriber_manager.user_loader
-    def load_prescriber(user_id):
-        # since the user_id is just the primary key of our user table, use it in the query for the user
-        return Prescriber.query.get(int(user_id))
+    @login_manager.user_loader
+    def load_user(user_id):
 
-    # blueprint for auth routes in our app
+        account_type = session.get('account_type')
+
+        try:
+            user_id = int(user_id)
+        except (ValueError, TypeError):
+            return None
+
+        if account_type == 'patient':
+            return db.session.get(Patient, user_id)
+
+        if account_type == 'prescriber':
+            return db.session.get(Prescriber, user_id)
+
+        return None
+
     from .auth import auth as auth_blueprint
     app.register_blueprint(auth_blueprint)
 
-    # blueprint for non-auth parts of app
     from .main import main as main_blueprint
     app.register_blueprint(main_blueprint)
+
+    with app.app_context():
+        db.create_all()
 
     return app
