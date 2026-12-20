@@ -1,117 +1,686 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PrescriptionReporter | Prescriber portal</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='prescriber.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PrescriptionReporter | Prescriber Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='prescriber.css') }}">
 </head>
+
 <body class="portal-page">
-  <div id="app" class="workspace">
+
+<div id="app" class="workspace">
+
+    <!-- Sidebar -->
+
     <aside class="sidebar">
-      <a class="brand" href="#home-page"><span class="brand-mark" aria-hidden="true">+</span><span>Prescription<span class="brand-accent">Reporter</span><small>Prescriber portal</small></span></a>
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="#home-page" class="nav-link" aria-current="page">Dashboard</a></li>
-          <li><a href="#add-patient-page" class="nav-link">Add patient</a></li>
-          <li><a href="#search-page" class="nav-link">Patient search</a></li>
-          <li><a href="#analytics-page" class="nav-link">Analytics</a></li>
-        </ul>
-      </nav>
-      <div class="sidebar-bottom">
-        <p class="demo-note">Portfolio demo<br>Fictional data only.</p>
-        <a class="sign-out" href="{{ url_for('auth.logout') }}">Sign out <span aria-hidden="true">→</span></a>
-      </div>
+
+        <a class="brand" href="#home-page">
+
+            <span class="brand-mark" aria-hidden="true">+</span>
+
+            <span>
+                Prescription<span class="brand-accent">Reporter</span>
+                <small>Prescriber portal</small>
+            </span>
+
+        </a>
+
+        <nav aria-label="Main navigation">
+            <ul>
+                <li>
+                    <a href="#home-page"
+                       class="nav-link"
+                       aria-current="page">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#add-patient-page" class="nav-link">
+                        Add patient
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#search-page" class="nav-link">
+                        Patient search
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#analytics-page" class="nav-link">
+                        Analytics
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="demo-note">
+                Portfolio demo<br>
+                Fictional data only.
+            </p>
+
+            <a class="sign-out" href="{{ url_for('auth.logout') }}">
+                Sign out <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
     </aside>
+
+    <!-- Main workspace -->
+
     <main class="main-content">
-      <header class="topbar"><span class="breadcrumb">Prescriber workspace <span aria-hidden="true">/</span> <strong id="page-name">Dashboard</strong></span><span class="workspace-tag"><span></span> Demo environment</span></header>
 
-      <section id="home-page" class="page active-page" aria-labelledby="dashboard-title">
-        <div class="page-heading"><div><h1 id="dashboard-title">Dashboard</h1><p>Overview of your patient records and reported severity.</p></div><a href="#add-patient-page" class="btn" data-page="add-patient-page">+ Add patient</a></div>
-        <div class="dashboard-summary">
-          <article class="summary-card"><h2>Total patients</h2><p id="total-patients">0</p><span class="metric-note">Registered patient records</span></article>
-          <article class="summary-card critical-metric"><h2>Critical cases</h2><p id="critical-cases">0</p><span class="metric-note">Reported severity 8–10</span></article>
-          <article class="summary-card"><h2>Average severity</h2><p><span id="average-health-score">—</span><small> / 10</small></p><span class="metric-note">Across recorded assessments</span></article>
-        </div>
-        <section class="panel patient-panel">
-          <div class="panel-heading"><div><h2>Patient overview</h2><p>Grouped by recorded severity</p></div><a href="#search-page" class="text-link" data-page="search-page">View all patients →</a></div>
-          <div class="table-head"><span>Patient</span><span>Severity / 10</span></div>
-          <div class="patient-categories">
-            <section class="patient-group"><h3><span class="severity-dot critical"></span>Critical <span class="group-range">8–10</span><span id="critical-count" class="group-count">0</span></h3><ul id="critical-patient-list"></ul></section>
-            <section class="patient-group"><h3><span class="severity-dot moderate"></span>Moderate <span class="group-range">4–7</span><span id="moderate-count" class="group-count">0</span></h3><ul id="moderate-patient-list"></ul></section>
-            <section class="patient-group"><h3><span class="severity-dot stable"></span>Stable <span class="group-range">1–3</span><span id="stable-count" class="group-count">0</span></h3><ul id="stable-patient-list"></ul></section>
-          </div>
-          <div id="dashboard-empty" class="empty-state" hidden><h3>No patient records yet</h3><p>Add a fictional patient to explore the dashboard.</p><a class="btn btn-secondary" href="#add-patient-page" data-page="add-patient-page">Add first patient</a></div>
+        <header class="topbar">
+
+            <span class="breadcrumb">
+                Prescriber workspace
+                <span aria-hidden="true">/</span>
+                <strong id="page-name">Dashboard</strong>
+            </span>
+
+            <span class="workspace-tag">
+                <span></span>
+                Demo environment
+            </span>
+
+        </header>
+
+        <!-- Dashboard -->
+
+        <section id="home-page"
+                 class="page active-page"
+                 aria-labelledby="dashboard-title">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1 id="dashboard-title">Dashboard</h1>
+                    <p>Overview of your patient records and reported severity.</p>
+                </div>
+
+                <a href="#add-patient-page"
+                   class="btn"
+                   data-page="add-patient-page">
+                    + Add patient
+                </a>
+
+            </div>
+
+            <div class="dashboard-summary">
+
+                <article class="summary-card">
+                    <h2>Total patients</h2>
+                    <p id="total-patients">0</p>
+                    <span class="metric-note">
+                        Registered patient records
+                    </span>
+                </article>
+
+                <article class="summary-card critical-metric">
+                    <h2>Critical cases</h2>
+                    <p id="critical-cases">0</p>
+                    <span class="metric-note">
+                        Reported severity 8–10
+                    </span>
+                </article>
+
+                <article class="summary-card">
+                    <h2>Average severity</h2>
+                    <p>
+                        <span id="average-health-score">—</span>
+                        <small>/ 10</small>
+                    </p>
+                    <span class="metric-note">
+                        Across recorded assessments
+                    </span>
+                </article>
+
+            </div>
+
+            <section class="panel patient-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Patient overview</h2>
+                        <p>Grouped by recorded severity</p>
+                    </div>
+
+                    <a href="#search-page"
+                       class="text-link"
+                       data-page="search-page">
+                        View all patients →
+                    </a>
+
+                </div>
+
+                <div class="table-head">
+                    <span>Patient</span>
+                    <span>Severity / 10</span>
+                </div>
+
+                <div class="patient-categories">
+
+                    <section class="patient-group">
+
+                        <h3>
+                            <span class="severity-dot critical"></span>
+                            Critical
+                            <span class="group-range">8–10</span>
+                            <span id="critical-count" class="group-count">0</span>
+                        </h3>
+
+                        <ul id="critical-patient-list"></ul>
+
+                    </section>
+
+                    <section class="patient-group">
+
+                        <h3>
+                            <span class="severity-dot moderate"></span>
+                            Moderate
+                            <span class="group-range">4–7</span>
+                            <span id="moderate-count" class="group-count">0</span>
+                        </h3>
+
+                        <ul id="moderate-patient-list"></ul>
+
+                    </section>
+
+                    <section class="patient-group">
+
+                        <h3>
+                            <span class="severity-dot stable"></span>
+                            Stable
+                            <span class="group-range">1–3</span>
+                            <span id="stable-count" class="group-count">0</span>
+                        </h3>
+
+                        <ul id="stable-patient-list"></ul>
+
+                    </section>
+
+                </div>
+
+                <div id="dashboard-empty" class="empty-state" hidden>
+
+                    <h3>No patient records yet</h3>
+
+                    <p>Add a fictional patient to explore the dashboard.</p>
+
+                    <a class="btn btn-secondary"
+                       href="#add-patient-page"
+                       data-page="add-patient-page">
+                        Add first patient
+                    </a>
+
+                </div>
+
+            </section>
+
         </section>
-      </section>
 
-      <section id="add-patient-page" class="page" aria-labelledby="add-title">
-        <div class="page-heading"><div><h1 id="add-title">Add patient</h1><p>Create a fictional patient record and generate a registration link.</p></div></div>
-        <div id="add-notice" class="form-notice" role="status" hidden></div>
-        <div id="invite-panel" class="panel invite-panel" hidden>
-          <h2>Patient registration link</h2><p>Share this invitation only with the intended demo participant.</p>
-          <div class="inline-controls"><input id="invite-link" aria-label="Registration link" readonly><button id="copy-invite" type="button" class="btn">Copy link</button></div>
-          <p id="invite-status" role="status"></p>
-        </div>
-        <form class="panel patient-form" id="add-patient-form" action="{{ url_for('auth.createPatient') }}" method="post">
-          <fieldset><legend>Patient information</legend>
-            <div class="form-grid">
-              <label>Full name<input name="patient-name" type="text" placeholder="e.g. Alex Morgan" required></label>
-              <label>Age<input type="number" name="patient-age" min="0" max="125" placeholder="Age in years" required></label>
-              <label>Gender<select name="patient-gender" required><option value="" selected disabled>Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></label>
-              <label>Blood type<select name="patient-blood-type" required><option value="" selected disabled>Select blood type</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+        <!-- Add Patient -->
+
+        <section id="add-patient-page"
+                 class="page"
+                 aria-labelledby="add-title">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1 id="add-title">Add patient</h1>
+                    <p>Create a fictional patient record and generate a registration link.</p>
+                </div>
+
             </div>
-          </fieldset>
-          <fieldset><legend>Reported medical information</legend>
-            <div class="form-grid">
-              <label>Reported severity (1–10)<input name="patient-severity" type="number" min="1" max="10" placeholder="1–10" required><small>Demo score; not a clinical assessment.</small></label>
-              <label>Records<input name="patient-records" placeholder="Comma-separated records" required></label>
-              <label class="full-width">Medication history<input name="patient-medicine" placeholder="Comma-separated medication names" required></label>
-              <label class="full-width">Family history<textarea name="patient-family-history" rows="3" placeholder="Fictional family history" required></textarea></label>
-              <label class="full-width">Allergies <small>Optional; the current backend does not save this field.</small><input name="patient-allergies" placeholder="Fictional allergy information"></label>
+
+            <div id="add-notice"
+                 class="form-notice"
+                 role="status"
+                 hidden>
             </div>
-          </fieldset>
-          <div class="form-actions"><a href="#home-page" data-page="home-page" class="btn btn-secondary">Cancel</a><button id="add-submit" type="submit" class="btn">Create patient</button></div>
-        </form>
-      </section>
 
-      <section id="search-page" class="page" aria-labelledby="search-title">
-        <div class="page-heading"><div><h1 id="search-title">Patient search</h1><p>Find a record by patient name, medication or recorded information.</p></div></div>
-        <div class="panel search-panel">
-          <div class="search-toolbar"><label class="search-field">Search<input id="search-input" type="search" placeholder="Search patient records…" autocomplete="off"></label><label>Severity<select id="severity-filter"><option value="all">All categories</option><option value="critical">Critical</option><option value="moderate">Moderate</option><option value="stable">Stable</option><option value="unknown">Not recorded</option></select></label></div>
-          <div class="results-heading"><h2>Patient records</h2><span id="results-count" aria-live="polite">0 patients</span></div>
-          <div id="search-results"></div>
-        </div>
-      </section>
+            <div id="invite-panel"
+                 class="panel invite-panel"
+                 hidden>
 
-      <section id="patient-profile-page" class="page" aria-labelledby="profile-title">
-        <button id="back-btn" class="text-link back-link" type="button">← Back to dashboard</button>
-        <div class="page-heading"><div><h1 id="profile-title">Patient profile</h1><p id="patient-name"></p></div><span id="patient-severity-indicator" class="severity-badge"></span></div>
-        <div class="panel profile-overview"><h2>Patient information</h2><p id="patient-details"></p></div>
-        <div class="profile-grid">
-          <section class="panel"><h2>Records</h2><ul id="patient-records" class="detail-list"></ul></section>
-          <section class="panel"><h2>Medication history</h2><ul id="patient-medicine-history" class="detail-list"></ul></section>
-          <section class="panel"><h2>Family history</h2><p id="patient-family-history"></p></section>
-          <section class="panel"><h2>Allergies</h2><p id="patient-allergies"></p></section>
-          <section class="panel profile-chart"><h2>Health trends</h2><div id="health-chart"></div></section>
-          <section class="panel"><h2>Appointments</h2><p class="muted">Session-only scheduling. Changes are not saved after refresh.</p><ul id="patient-appointments" class="detail-list"></ul><form id="appointment-form" class="appointment-form"><label>Date<input type="date" id="appointment-date" required></label><label>Time<input type="time" id="appointment-time" required></label><button id="schedule-appointment" class="btn" type="submit">Schedule</button></form><p id="appointment-status" role="status"></p></section>
-        </div>
-      </section>
+                <h2>Patient registration link</h2>
 
-      <section id="analytics-page" class="page" aria-labelledby="analytics-title">
-        <div class="page-heading"><div><h1 id="analytics-title">Analytics</h1><p>Descriptive breakdowns of the fictional records in your workspace.</p></div></div>
-        <div id="analytics-empty" class="panel empty-state" hidden><h2>No analytics available yet</h2><p>Add patient records to populate these distributions.</p><a href="#add-patient-page" data-page="add-patient-page" class="btn btn-secondary">Add patient</a></div>
-        <div id="analytics-charts" class="analytics-container">
-          <section class="panel chart-container"><h2>Age distribution</h2><div id="age-distribution-chart"></div></section>
-          <section class="panel chart-container"><h2>Severity distribution</h2><div id="severity-distribution-chart"></div></section>
-          <section class="panel chart-container"><h2>Gender distribution</h2><div id="gender-distribution-chart"></div></section>
-          <section class="panel chart-container"><h2>Blood type distribution</h2><div id="blood-type-distribution-chart"></div></section>
-        </div>
-      </section>
-      <footer class="workspace-footer">PrescriptionReporter · Educational demo only · Not for clinical use</footer>
+                <p>Share this invitation only with the intended demo participant.</p>
+
+                <div class="inline-controls">
+
+                    <input id="invite-link"
+                           aria-label="Registration link"
+                           readonly>
+
+                    <button id="copy-invite"
+                            type="button"
+                            class="btn">
+                        Copy link
+                    </button>
+
+                </div>
+
+                <p id="invite-status" role="status"></p>
+
+            </div>
+
+            <form id="add-patient-form"
+                  class="panel patient-form"
+                  action="{{ url_for('auth.createPatient') }}"
+                  method="post">
+
+                <fieldset>
+
+                    <legend>Patient information</legend>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Full name
+
+                            <input name="patient-name"
+                                   type="text"
+                                   placeholder="e.g. Alex Morgan"
+                                   required>
+                        </label>
+
+                        <label>
+                            Age
+
+                            <input type="number"
+                                   name="patient-age"
+                                   min="0"
+                                   max="125"
+                                   placeholder="Age in years"
+                                   required>
+                        </label>
+
+                        <label>
+                            Gender
+
+                            <select name="patient-gender" required>
+
+                                <option value="" selected disabled>
+                                    Select gender
+                                </option>
+
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+
+                            </select>
+                        </label>
+
+                        <label>
+                            Blood type
+
+                            <select name="patient-blood-type" required>
+
+                                <option value="" selected disabled>
+                                    Select blood type
+                                </option>
+
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+
+                            </select>
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Reported medical information</legend>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Reported severity (1–10)
+
+                            <input name="patient-severity"
+                                   type="number"
+                                   min="1"
+                                   max="10"
+                                   placeholder="1–10"
+                                   required>
+
+                            <small>
+                                Demo score; not a clinical assessment.
+                            </small>
+                        </label>
+
+                        <label>
+                            Records
+
+                            <input name="patient-records"
+                                   placeholder="Comma-separated records"
+                                   required>
+                        </label>
+
+                        <label class="full-width">
+                            Medication history
+
+                            <input name="patient-medicine"
+                                   placeholder="Comma-separated medication names"
+                                   required>
+                        </label>
+
+                        <label class="full-width">
+                            Family history
+
+                            <textarea name="patient-family-history"
+                                      rows="3"
+                                      placeholder="Fictional family history"
+                                      required></textarea>
+                        </label>
+
+                        <label class="full-width">
+                            Allergies
+
+                            <small>
+                                Optional; the current backend does not save this field.
+                            </small>
+
+                            <input name="patient-allergies"
+                                   placeholder="Fictional allergy information">
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <div class="form-actions">
+
+                    <a href="#home-page"
+                       data-page="home-page"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                    <button id="add-submit"
+                            type="submit"
+                            class="btn">
+                        Create patient
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Patient Search -->
+
+        <section id="search-page"
+                 class="page"
+                 aria-labelledby="search-title">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1 id="search-title">Patient search</h1>
+
+                    <p>
+                        Find a record by patient name, medication or
+                        recorded information.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="panel search-panel">
+
+                <div class="search-toolbar">
+
+                    <label class="search-field">
+                        Search
+
+                        <input id="search-input"
+                               type="search"
+                               placeholder="Search patient records..."
+                               autocomplete="off">
+                    </label>
+
+                    <label>
+                        Severity
+
+                        <select id="severity-filter">
+                            <option value="all">All categories</option>
+                            <option value="critical">Critical</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="stable">Stable</option>
+                            <option value="unknown">Not recorded</option>
+                        </select>
+
+                    </label>
+
+                </div>
+
+                <div class="results-heading">
+
+                    <h2>Patient records</h2>
+
+                    <span id="results-count" aria-live="polite">
+                        0 patients
+                    </span>
+
+                </div>
+
+                <div id="search-results"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Patient Profile -->
+
+        <section id="patient-profile-page"
+                 class="page"
+                 aria-labelledby="profile-title">
+
+            <button id="back-btn"
+                    class="text-link back-link"
+                    type="button">
+                ← Back to dashboard
+            </button>
+
+            <div class="page-heading">
+
+                <div>
+                    <h1 id="profile-title">Patient profile</h1>
+                    <p id="patient-name"></p>
+                </div>
+
+                <span id="patient-severity-indicator"
+                      class="severity-badge">
+                </span>
+
+            </div>
+
+            <div class="panel profile-overview">
+
+                <h2>Patient information</h2>
+                <p id="patient-details"></p>
+
+            </div>
+
+            <div class="profile-grid">
+
+                <section class="panel">
+                    <h2>Records</h2>
+                    <ul id="patient-records" class="detail-list"></ul>
+                </section>
+
+                <section class="panel">
+                    <h2>Medication history</h2>
+                    <ul id="patient-medicine-history" class="detail-list"></ul>
+                </section>
+
+                <section class="panel">
+                    <h2>Family history</h2>
+                    <p id="patient-family-history"></p>
+                </section>
+
+                <section class="panel">
+                    <h2>Allergies</h2>
+                    <p id="patient-allergies"></p>
+                </section>
+
+                <section class="panel profile-chart">
+                    <h2>Health trends</h2>
+                    <div id="health-chart"></div>
+                </section>
+
+                <section class="panel">
+
+                    <h2>Appointments</h2>
+
+                    <p class="muted">
+                        Session-only scheduling. Changes are not saved
+                        after refresh.
+                    </p>
+
+                    <ul id="patient-appointments" class="detail-list"></ul>
+
+                    <form id="appointment-form" class="appointment-form">
+
+                        <label>
+                            Date
+
+                            <input type="date"
+                                   id="appointment-date"
+                                   required>
+                        </label>
+
+                        <label>
+                            Time
+
+                            <input type="time"
+                                   id="appointment-time"
+                                   required>
+                        </label>
+
+                        <button id="schedule-appointment"
+                                class="btn"
+                                type="submit">
+                            Schedule
+                        </button>
+
+                    </form>
+
+                    <p id="appointment-status" role="status"></p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <!-- Analytics -->
+
+        <section id="analytics-page"
+                 class="page"
+                 aria-labelledby="analytics-title">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1 id="analytics-title">Analytics</h1>
+
+                    <p>
+                        Descriptive breakdowns of the fictional records
+                        in your workspace.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="analytics-empty"
+                 class="panel empty-state"
+                 hidden>
+
+                <h2>No analytics available yet</h2>
+
+                <p>Add patient records to populate these distributions.</p>
+
+                <a href="#add-patient-page"
+                   data-page="add-patient-page"
+                   class="btn btn-secondary">
+                    Add patient
+                </a>
+
+            </div>
+
+            <div id="analytics-charts" class="analytics-container">
+
+                <section class="panel chart-container">
+
+                    <h2>Age distribution</h2>
+                    <div id="age-distribution-chart"></div>
+
+                </section>
+
+                <section class="panel chart-container">
+
+                    <h2>Severity distribution</h2>
+                    <div id="severity-distribution-chart"></div>
+
+                </section>
+
+                <section class="panel chart-container">
+
+                    <h2>Gender distribution</h2>
+                    <div id="gender-distribution-chart"></div>
+
+                </section>
+
+                <section class="panel chart-container">
+
+                    <h2>Blood type distribution</h2>
+                    <div id="blood-type-distribution-chart"></div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer class="workspace-footer">
+            PrescriptionReporter · Educational demo only · Not for clinical use
+        </footer>
+
     </main>
-  </div>
-  <script id="patient-data" type="application/json">{{ patientInfo | tojson }}</script>
-  <script src="{{ url_for('static', filename='prescriber.js') }}" defer></script>
+
+</div>
+
+<!-- Patient data from Flask -->
+
+<script id="patient-data" type="application/json">
+    {{ patientInfo | tojson }}
+</script>
+
+<script src="{{ url_for('static', filename='prescriber.js') }}" defer></script>
+
 </body>
 </html>
